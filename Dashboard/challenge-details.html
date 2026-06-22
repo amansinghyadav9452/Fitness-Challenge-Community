@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Challenges | Fitness Challenge Community</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+header{
+    background:#111827;
+    padding:20px 8%;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+main{
+    width:90%;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:3fr 1fr;
+    gap:25px;
+}
+
+.search-section{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.search-section h1{
+    margin-bottom:15px;
+}
+
+.search-section input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#334155;
+    color:white;
+}
+
+.categories{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.categories button{
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    background:#38bdf8;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.challenge-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+    margin-bottom:10px;
+}
+
+.level{
+    display:inline-block;
+    background:#334155;
+    padding:5px 12px;
+    border-radius:20px;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+.join-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 18px;
+    background:#38bdf8;
+    color:black;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+aside{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.sidebar-card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+.sidebar-card h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.sidebar-card ul{
+    padding-left:20px;
+}
+
+.sidebar-card li{
+    margin-bottom:10px;
+    color:#cbd5e1;
+}
+
+footer{
+    background:#111827;
+    text-align:center;
+    padding:20px;
+    color:#94a3b8;
+    margin-top:30px;
+}
+
+@media(max-width:900px){
+
+    main{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<nav>
+
+    <div class="logo">FitChallenge</div>
+
+    <ul>
+        <li><a href="/Home/dashboard.html" onclick="openDashboard()">Dashboard</a></li>
+        <li><a href="/Dashboard/challenges.html" onclick="openChallenges()">Challenges</a></li>
+        <li><a href="/Dashboard/leaderboard.html" onclick="openLeadership()">Leaderboard</a></li>
+        <li><a href="/Dashboard/community.html" onclick="openCommunity()">Community</a></li>
+        <li><a href="/Dashboard/profile.html" onclick="openProfile()">Profile</a></li>
+    </ul>
+
+</nav>
+
+</header>
+
+<main>
+
+<section>
+
+    <section class="search-section">
+
+        <h1>Explore Fitness Challenges</h1>
+
+        <input type="text" placeholder="Search challenges...">
+
+        <div class="categories">
+            <button>Strength</button>
+            <button>Weight Loss</button>
+            <button>Running</button>
+            <button>Cycling</button>
+            <button>Cardio</button>
+        </div>
+
+    </section>
+
+    <section class="challenge-grid">
+
+        <article class="card">
+
+            <h3>💪 Push-Up Challenge</h3>
+
+            <span class="level">Beginner</span>
+
+            <p>Complete 1000 push-ups in 30 days.</p>
+            <p>👥 Participants: 2,450</p>
+            <p>🏆 Reward: 500 Points</p>
+
+            <a href="challenge-details.html" class="join-btn">
+                View Details
+            </a>
+
+        </article>
+
+        <article class="card">
+
+            <h3>🏃 10K Steps Challenge</h3>
+
+            <span class="level">Intermediate</span>
+
+            <p>Walk 10,000 steps daily for 21 days.</p>
+            <p>👥 Participants: 3,200</p>
+            <p>🏆 Reward: 750 Points</p>
+
+            <a href="challenge-details.html" class="join-btn">
+                View Details
+            </a>
+
+        </article>
+
+        <article class="card">
+
+            <h3>🔥 Weight Loss Challenge</h3>
+
+            <span class="level">Intermediate</span>
+
+            <p>Burn calories and achieve your target weight.</p>
+            <p>👥 Participants: 1,850</p>
+            <p>🏆 Reward: 1000 Points</p>
+
+            <a href="challenge-details.html" class="join-btn">
+                View Details
+            </a>
+
+        </article>
+
+        <article class="card">
+
+            <h3>🚴 Cycling Marathon</h3>
+
+            <span class="level">Advanced</span>
+
+            <p>Complete 200 km cycling in one month.</p>
+            <p>👥 Participants: 920</p>
+            <p>🏆 Reward: 1500 Points</p>
+
+            <a href="challenge-details.html" class="join-btn">
+                View Details
+            </a>
+
+        </article>
+
+        <article class="card">
+
+            <h3>🏋 Strength Builder</h3>
+
+            <span class="level">Advanced</span>
+
+            <p>Increase strength through progressive overload.</p>
+            <p>👥 Participants: 780</p>
+            <p>🏆 Reward: 2000 Points</p>
+
+            <a href="challenge-details.html" class="join-btn">
+                View Details
+            </a>
+
+        </article>
+
+        <article class="card">
+
+            <h3>🏊 Swim Challenge</h3>
+
+            <span class="level">Expert</span>
+
+            <p>Complete 50 km swimming distance.</p>
+            <p>👥 Participants: 420</p>
+            <p>🏆 Reward: 2500 Points</p>
+
+            <a href="challenge-details.html" class="join-btn">
+                View Details
+            </a>
+
+        </article>
+
+    </section>
+
+</section>
+
+<aside>
+
+    <section class="sidebar-card">
+
+        <h3>🔥 Trending Challenge</h3>
+
+        <p>
+            10K Steps Challenge is currently the most joined
+            challenge this month.
+        </p>
+
+    </section>
+
+    <section class="sidebar-card">
+
+        <h3>🏆 Top Rewards</h3>
+
+        <ul>
+            <li>Strength Builder - 2000 Points</li>
+            <li>Swim Challenge - 2500 Points</li>
+            <li>Cycling Marathon - 1500 Points</li>
+        </ul>
+
+    </section>
+
+    <section class="sidebar-card">
+
+        <h3>📅 Upcoming Challenges</h3>
+
+        <ul>
+            <li>Summer Fitness Sprint</li>
+            <li>30-Day Plank Challenge</li>
+            <li>Mountain Climber Challenge</li>
+        </ul>
+
+    </section>
+
+    <section class="sidebar-card">
+
+        <h3>💡 Fitness Tip</h3>
+
+        <p>
+            Consistency matters more than intensity.
+            Small daily improvements create massive long-term results.
+        </p>
+
+    </section>
+
+</aside>
+
+</main>
+
+<footer>
+    © 2026 Fitness Challenge Community | Challenges
+</footer>
+<script>
+document
+.querySelector(".join-btn")
+.addEventListener("click",(e)=>{
+
+    e.preventDefault();
+
+    localStorage.setItem(
+        "joinedChallenge",
+        "Push-up challenge"
+    );
+
+    alert("Challenge joined scsfly");
+
+});
+function openDashboard(){
+    window.location.href = "/Home/dashboard.html";
+}
+function openChallenges(){
+    window.location.href = "/Dashboard/challenges.html";
+}
+function openCommunity(){
+    window.location.href = "/Dashboard/community.html";
+}
+function openLeadership(){
+    window.location.href = "/Dashboard/leadership.html";
+}
+function openProfile(){
+    window.location.href = "/Dashboard/profile.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Fitness Challenge Community</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    background:#111827;
+    padding:20px 8%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+main{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+section{
+    width:100%;
+    max-width:1000px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+article{
+    background:#1e293b;
+    padding:40px;
+    border-radius:20px;
+}
+
+article h1{
+    margin-bottom:10px;
+}
+
+article p{
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#334155;
+    color:white;
+}
+
+input:focus{
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.extra-links{
+    margin-top:20px;
+    text-align:center;
+}
+
+.extra-links a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+aside{
+    background:#1e293b;
+    padding:40px;
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+aside h2{
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+aside ul{
+    padding-left:20px;
+}
+
+aside li{
+    margin-bottom:15px;
+    color:#cbd5e1;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+    color:#94a3b8;
+}
+
+@media(max-width:768px){
+
+    section{
+        grid-template-columns:1fr;
+    }
+
+    aside{
+        order:-1;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">FitChallenge</div>
+</header>
+
+<main>
+
+<section>
+
+    <article>
+
+        <h1>Welcome Back</h1>
+        <p>Login to continue your fitness journey.</p>
+
+        <form>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="Enter your email">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password">
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <div class="extra-links">
+            <p><a href="#">Forgot Password?</a></p>
+            <br>
+            <p>Don't have an account? <a href="register.html">Register</a></p>
+        </div>
+
+    </article>
+
+    <aside>
+
+        <h2>Why Join FitChallenge?</h2>
+
+        <ul>
+            <li>🏆 Participate in fitness challenges</li>
+            <li>🔥 Track daily activity streaks</li>
+            <li>📊 Monitor workout progress</li>
+            <li>👥 Connect with fitness enthusiasts</li>
+            <li>🥇 Climb the leaderboard rankings</li>
+        </ul>
+
+    </aside>
+
+</section>
+
+</main>
+
+<footer>
+    © 2026 Fitness Challenge Community
+</footer>
+
+<script>
+const form = document.querySelector("form");
+
+form.addEventListener("submit",(e)=>{
+
+    e.preventDefault();
+    const email = document.querySelector('input[type="email"]').value;
+
+    const password = document.querySelector('input[type="password"]').value;
+
+    const savedEmail = localStorage.getItem("email");
+
+    const savedPassword = localStorage.getItem("password");
+
+    if(
+        email===savedEmail &&
+        password===savedPassword
+    ){
+ alert("Login Successful");
+        window.location.href="dashboard.html";
+    }
+    else{
+        alert("Invalid Credentials");
+    }
+});
+</script>
+</body>
+</html>
