@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Fitness Challenge Community</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:#111827;
+    padding:20px 8%;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+main{
+    display:grid;
+    grid-template-columns:3fr 1fr;
+    gap:25px;
+    padding:30px 8%;
+}
+
+.welcome{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+}
+
+.welcome h1{
+    margin-bottom:10px;
+}
+
+.welcome p{
+    color:#cbd5e1;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:25px;
+}
+
+.stats article{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.stats h2{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.challenges{
+    margin-top:30px;
+}
+
+.challenges h2{
+    margin-bottom:20px;
+}
+
+.challenge-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+    margin-bottom:15px;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:#334155;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:#38bdf8;
+}
+
+.activities{
+    margin-top:30px;
+}
+
+.activities article{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+aside{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.sidebar-card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+.sidebar-card h3{
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+.sidebar-card ul{
+    padding-left:20px;
+}
+
+.sidebar-card li{
+    margin-bottom:10px;
+    color:#cbd5e1;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 20px;
+    background:#38bdf8;
+    color:black;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+footer{
+    background:#111827;
+    text-align:center;
+    padding:20px;
+    color:#94a3b8;
+    margin-top:30px;
+}
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.65);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:1000;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-content{
+    width:100%;
+    max-width:450px;
+    background:#1e293b;
+    border-radius:15px;
+    padding:30px;
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+
+    from{
+        transform:scale(.9);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+.modal-content h2{
+    color:#38bdf8;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.modal-content .input-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+}
+
+.modal-content label{
+    margin-bottom:8px;
+    color:#cbd5e1;
+}
+
+.modal-content input,
+.modal-content select{
+
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#334155;
+    color:white;
+    font-size:15px;
+
+}
+
+.modal-content input:focus,
+.modal-content select:focus{
+
+    outline:2px solid #38bdf8;
+
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:25px;
+}
+
+.cancel-btn,
+.save-btn{
+    width:auto;
+    margin:0;
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.cancel-btn{
+    background:#475569;
+    color:white;
+}
+
+.cancel-btn:hover{
+    background:#64748b;
+}
+
+.save-btn{
+    background:#38bdf8;
+    color:black;
+}
+
+.save-btn:hover{
+    background:#0ea5e9;
+}
+
+@media(max-width:600px){
+
+    .modal-content{
+        max-width:100%;
+        padding:20px;
+    }
+
+    .modal-buttons{
+        flex-direction:column;
+    }
+
+    .cancel-btn,
+    .save-btn{
+        width:100%;
+    }
+
+}
+
+@media(max-width:900px){
+
+    main{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+    <nav>
+
+        <div class="logo">FitChallenge</div>
+
+    <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="../Dashboard/challenges.html" >Challenges</a></li>
+        <li><a href="../Dashboard/leaderboard.html">Leaderboard</a></li>
+        <li><a href="../Dashboard/community.html">Community</a></li>
+        <li><a href="../Dashboard/profile.html">Profile</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+    </ul>
+
+    </nav>
+
+</header>
+
+<main>
+
+<section>
+
+    <section class="welcome">
+        <h1 id="welcomeUser">Welcome Back 👋</h1>
+        <p>Stay consistent. Every workout takes you one step closer to your goal.</p>
+    </section>
+
+    <section class="stats">
+
+        <article>
+            <h2 id="steps">12,450</h2>
+            <p>Steps Today</p>
+        </article>
+
+        <article>
+            <h2 id="calories">780</h2>
+            <p>Calories Burned</p>
+        </article>
+
+        <article>
+            <h2 id="streak">15 Days</h2>
+            <p>Current Streak</p>
+        </article>
+
+        <article>
+            <h2 id="activeChallenges">4</h2>
+            <p>Active Challenges</p>
+        </article>
+
+    </section>
+
+    <section class="challenges">
+
+    <h2>Active Challenges</h2>
+
+    <div class="challenge-grid" id="challengeGrid"></div>
+
+</section>
+
+<section class="activities">
+
+    <h2 style="margin-bottom:20px;">Recent Activity</h2>
+
+    <div id="activityContainer"></div>
+
+</section>
+
+</section>
+
+<aside>
+
+    <section class="sidebar-card">
+
+        <h3>Quick Actions</h3>
+
+        <button class="btn" id="logWorkout">Log workout</button>
+        <a href="../Dashboard/challenges.html" class="btn">Join Challenge</a>
+
+    </section>
+
+    <section class="sidebar-card">
+
+        <h3>Upcoming Challenges</h3>
+
+        <ul>
+            <li>🏋 Strength Builder</li>
+            <li>🚴 Cycling Marathon</li>
+            <li>🏃 Summer Run Challenge</li>
+        </ul>
+
+    </section>
+
+    <section class="sidebar-card">
+
+        <h3>Achievements</h3>
+
+        <ul>
+            <li>🥉 Bronze Streak Badge</li>
+            <li>🔥 15 Day Consistency</li>
+            <li>💪 100 Workouts Completed</li>
+        </ul>
+
+    </section>
+
+    <section class="sidebar-card">
+
+        <h3>Fitness Tip</h3>
+
+        <p style="color:#cbd5e1;">
+            Consistency beats intensity. Small daily efforts produce massive long-term results.
+        </p>
+
+    </section>
+
+</aside>
+
+<div class="modal" id="workoutModal">
+
+    <div class="modal-content">
+
+        <h2>Log Workout</h2>
+
+        <div class="input-group">
+            <label>Workout Name</label>
+            <input type="text" id="workoutName">
+        </div>
+
+        <div class="input-group">
+    <label>Workout Type</label>
+
+    <select id="workoutType">
+
+        <option value="Push-Up">Push-Up</option>
+        <option value="Walking">Walking</option>
+        <option value="Running">Running</option>
+        <option value="Cycling">Cycling</option>
+        <option value="Swimming">Swimming</option>
+        <option value="Strength">Strength</option>
+
+    </select>
+
+</div>
+
+        <div class="input-group">
+            <label>Duration (Minutes)</label>
+            <input type="number" id="workoutDuration">
+        </div>
+
+        <div class="input-group">
+            <label>Calories Burned</label>
+            <input type="number" id="workoutCalories">
+        </div>
+
+        <div class="modal-buttons">
+
+            <button id="cancelWorkout" class="cancel-btn">
+                Cancel
+            </button>
+
+            <button id="saveWorkout" class="save-btn">
+                Save Workout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+<footer>
+    © 2026 Fitness Challenge Community | Dashboard
+</footer>
+<script>
+
+    const token = localStorage.getItem("token");
+
+if(!token){
+
+    window.location.href="../Home/login.html";
+
+}
+
+const workoutModal = document.getElementById("workoutModal");
+
+document.getElementById("logWorkout").addEventListener("click",()=>{
+
+    workoutModal.classList.add("active");
+
+});
+
+document.getElementById("cancelWorkout").addEventListener("click",()=>{
+
+    workoutModal.classList.remove("active");
+
+});
+
+workoutModal.addEventListener("click",(e)=>{
+
+    if(e.target===workoutModal){
+
+        workoutModal.classList.remove("active");
+
+    }
+
+});
+
+document.getElementById("saveWorkout").addEventListener("click", async () => {
+
+    const token = localStorage.getItem("token");
+
+    const workoutName = document.getElementById("workoutName").value.trim();
+    const duration = document.getElementById("workoutDuration").value;
+    const calories = document.getElementById("workoutCalories").value;
+
+    if (!workoutName || !duration || !calories) {
+
+        alert("Please fill all fields.");
+        return;
+
+    }
+
+    const saveBtn = document.getElementById("saveWorkout");
+    const workoutType = document.getElementById("workoutType").value;
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/workouts", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+
+            },
+
+            body: JSON.stringify({
+
+                workoutName,
+                workoutType,
+                duration: Number(duration),
+                calories: Number(calories)
+
+            })
+
+        });
+
+        const data = await response.json();
+
+if (data.success) {
+
+    alert(data.message);
+
+    workoutModal.classList.remove("active");
+
+    document.getElementById("workoutName").value = "";
+    document.getElementById("workoutDuration").value = "";
+    document.getElementById("workoutCalories").value = "";
+
+    await loadDashboard();
+
+} else {
+
+            alert(data.message);
+
+        }
+
+    } catch (error) {
+
+        console.log(error);
+
+        alert("Unable to log workout.");
+
+    } finally {
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Workout";
+
+    }
+
+});
+
+loadDashboard();
+
+async function loadDashboard() {
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/dashboard", {
+
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+
+        });
+
+        const data = await response.json();
+
+        if (!data.success) return;
+
+        const dashboard = data.dashboard;
+
+        const challengeGrid = document.getElementById("challengeGrid");
+
+challengeGrid.innerHTML="";
+
+if(dashboard.challenges.length===0){
+
+    challengeGrid.innerHTML="<p>No active challenges.</p>";
+
+}else{
+
+    dashboard.challenges.forEach(challenge=>{
+
+        challengeGrid.innerHTML+=`<article class="card">
+
+            <h3>${challenge.name}</h3>
+
+            <p>Progress : ${challenge.progress || 0}%</p>
+
+            <div class="progress">
+
+                <div class="fill" style="width:${challenge.progress || 0}%"></div>
+
+            </div>
+
+        </article>`;
+
+    });
+
+}
+
+        document.getElementById("welcomeUser").textContent =
+        `Welcome Back, ${dashboard.user.name} 👋`;
+
+        document.getElementById("activeChallenges").textContent =
+        dashboard.activeChallenges;
+
+        const activity = document.getElementById("activityContainer");
+
+activity.innerHTML = "";
+
+dashboard.workouts.forEach(workout=>{
+
+activity.innerHTML += `
+
+<article>
+
+<h3>${workout.workoutName}</h3>
+
+<p>${workout.duration} Minutes | ${workout.calories} Calories</p>
+
+<small>${new Date(workout.createdAt).toLocaleDateString()}</small>
+
+<button onclick="deleteWorkout('${workout._id}')">
+
+Delete
+
+</button>
+
+</article>
+
+`;
+
+});
+
+        document.getElementById("steps").textContent =
+        dashboard.totalSteps;
+
+        document.getElementById("calories").textContent =
+        dashboard.totalCalories;
+
+        document.getElementById("streak").textContent =
+        dashboard.totalWorkouts;
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+loadDashboard();
+
+async function deleteWorkout(id){
+
+    const token=localStorage.getItem("token");
+
+    const response=await fetch(
+
+        `http://localhost:5000/api/workouts/${id}`,
+
+        {
+
+            method:"DELETE",
+
+            headers:{
+
+                Authorization:`Bearer ${token}`
+
+            }
+
+        }
+
+    );
+
+    const data=await response.json();
+
+    alert(data.message);
+
+    loadDashboard();
+
+}
+
+document.getElementById("logoutBtn").addEventListener("click",(e)=>{
+
+    e.preventDefault();
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    window.location.href="../Home/login.html";
+
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+@media (max-width:992px){
+
+    .hero{
+        padding:80px 40px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .challenge-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .info-layout{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media (max-width:768px){
+
+    header{
+        padding:15px 5%;
+    }
+
+    nav{
+        flex-direction:column;
+        align-items:center;
+        gap:15px;
+    }
+
+    nav ul{
+        width:100%;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:15px;
+    }
+
+    .logo{
+        font-size:30px;
+    }
+
+    #themeToggle{
+        width:42px;
+        height:42px;
+        font-size:18px;
+    }
+
+    .hero{
+        padding:60px 20px;
+    }
+
+    .hero h1{
+        font-size:2.3rem;
+        line-height:1.2;
+    }
+
+    .hero p{
+        font-size:16px;
+        line-height:1.8;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .challenge-grid{
+        grid-template-columns:1fr;
+    }
+
+    .info-layout{
+        grid-template-columns:1fr;
+    }
+
+    .card,
+    article,
+    aside{
+        width:100%;
+    }
+
+    .btn,
+    .cta a,
+    .card button{
+        width:100%;
+        text-align:center;
+    }
+
+    footer{
+        font-size:14px;
+    }
+
+}
+
+@media (max-width:480px){
+
+    .logo{
+        font-size:26px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .hero{
+        padding:45px 15px;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .section-title{
+        font-size:1.6rem;
+    }
+
+    article{
+        padding:18px;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    aside{
+        padding:18px;
+    }
+
+    .btn,
+    .cta a,
+    .card button{
+        padding:12px;
+        font-size:15px;
+    }
+
+    #themeToggle{
+        width:40px;
+        height:40px;
+        font-size:18px;
+    }
+
+}

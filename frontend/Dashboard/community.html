@@ -198,25 +198,20 @@ footer{
     }
 
 }
-
 </style>
 </head>
 <body>
-
 <header>
 
 <nav>
-
     <div class="logo">FitChallenge</div>
-
     <ul>
-        <li><a href="/Home/dashboard.html" onclick="openDashboard()">Dashboard</a></li>
-        <li><a href="/Dashboard/challenges.html" onclick="openChallenges()">Challenges</a></li>
-        <li><a href="/Dashboard/leaderboard.html" onclick="openLeadership()">Leaderboard</a></li>
-        <li><a href="/Dashboard/community.html" onclick="openCommunity()">Community</a></li>
-        <li><a href="/Dashboard/profile.html" onclick="openProfile()">Profile</a></li>
+        <li><a href="../Home/dashboard.html">Dashboard</a></li>
+        <li><a href="challenges.html" >Challenges</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="profile.html">Profile</a></li>
     </ul>
-
 </nav>
 </header>
 <main>
@@ -233,119 +228,46 @@ footer{
     </section>
 
     <section class="create-post">
-
         <h2>Create Post</h2>
-
-        <textarea placeholder="Share your fitness achievement..."></textarea>
-
-        <button>Post Update</button>
-
+        <textarea id="postContent" placeholder="Share your fitness achievement..."></textarea>
+        <button id="postBtn">Post Update</button>
     </section>
 
-    <section class="feed">
-
-        <article class="post">
-
-            <div class="post-header">
-                <span class="username">Rahul Sharma</span>
-                <span class="time">2 Hours Ago</span>
-            </div>
-
-            <p>
-                Completed my 30-Day Push-Up Challenge today.
-                Total 1000 push-ups achieved! 💪🔥
-            </p>
-
-            <div class="post-footer">
-                <span>❤️ 245 Likes</span>
-                <span>💬 48 Comments</span>
-            </div>
-
-        </article>
-
-        <article class="post">
-
-            <div class="post-header">
-                <span class="username">Priya Singh</span>
-                <span class="time">5 Hours Ago</span>
-            </div>
-
-            <p>
-                Lost 4 kg in the last month through consistency,
-                calorie tracking and daily walks. 🎉
-            </p>
-
-            <div class="post-footer">
-                <span>❤️ 189 Likes</span>
-                <span>💬 31 Comments</span>
-            </div>
-
-        </article>
-
-        <article class="post">
-
-            <div class="post-header">
-                <span class="username">Aryan Patel</span>
-                <span class="time">Yesterday</span>
-            </div>
-
-            <p>
-                Just crossed a 50-day workout streak.
-                Discipline really changes everything. 🚀
-            </p>
-
-            <div class="post-footer">
-                <span>❤️ 320 Likes</span>
-                <span>💬 62 Comments</span>
-            </div>
-
-        </article>
+    <section class="feed" id="feed">
 
     </section>
-
 </section>
 
 <aside>
-
     <section class="sidebar-card">
-
         <h3>🔥 Trending Topics</h3>
-
         <ul>
             <li>#WeightLossJourney</li>
             <li>#PushUpChallenge</li>
             <li>#FitnessGoals</li>
             <li>#Transformation</li>
         </ul>
-
     </section>
 
     <section class="sidebar-card">
-
         <h3>🏆 Top Contributors</h3>
-
         <ul>
             <li>Rahul Sharma</li>
             <li>Priya Singh</li>
             <li>Aryan Patel</li>
         </ul>
-
     </section>
 
     <section class="sidebar-card">
-
         <h3>📢 Community Stats</h3>
-
         <ul>
             <li>10,000+ Members</li>
             <li>50,000+ Posts</li>
             <li>500+ Challenges</li>
         </ul>
-
     </section>
 
     <section class="sidebar-card">
-
         <h3>💡 Daily Motivation</h3>
 
         <p>
@@ -353,59 +275,162 @@ footer{
         </p>
 
     </section>
-
 </aside>
-
 </main>
 
 <footer>
     © 2026 Fitness Challenge Community | Community
 </footer>
 <script>
-const button =
-document.querySelector("button");
 
-const textarea =
-document.querySelector("textarea");
+const token = localStorage.getItem("token");
 
-const feed =
-document.querySelector(".feed");
+if(!token){
 
-button.addEventListener("click",()=>{
+    window.location.href="../Home/login.html";
 
-    if(
-        textarea.value.trim()===""
-    ) return;
+}
 
-    const post =
-    document.createElement("article");
+const feed=document.getElementById("feed");
 
-    post.className="post";
+const textarea=document.getElementById("postContent");
 
-    post.innerHTML=`
-        <p>${textarea.value}</p>
-    `;
+const button=document.getElementById("postBtn");
 
-    feed.prepend(post);
+async function loadPosts(){
 
-    textarea.value="";
+    try{
+
+        const response=await fetch(
+            "http://localhost:5000/api/community",
+            {
+
+                headers:{
+                    Authorization:`Bearer ${token}`
+                }
+
+            }
+        );
+
+        const data=await response.json();
+
+        if(!data.success) return;
+
+        feed.innerHTML="";
+
+        data.posts.forEach(post=>{
+
+            feed.innerHTML+=`
+
+            <article class="post">
+
+                <div class="post-header">
+
+                    <span class="username">
+
+                        ${post.user.name}
+
+                    </span>
+
+                    <span class="time">
+
+                        ${new Date(post.createdAt).toLocaleDateString()}
+
+                    </span>
+
+                </div>
+
+                <p>
+
+                    ${post.content}
+
+                </p>
+
+                <div class="post-footer">
+
+                    ❤️ ${post.likes} Likes
+
+                </div>
+
+            </article>
+
+            `;
+
+        });
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+button.addEventListener("click",async()=>{
+
+    const content=textarea.value.trim();
+
+    if(!content){
+
+        alert("Write something first.");
+        return;
+
+    }
+
+    button.disabled=true;
+
+    button.textContent="Posting...";
+
+    try{
+
+        const response=await fetch(
+            "http://localhost:5000/api/community",
+            {
+
+                method:"POST",
+
+                headers:{
+
+                    "Content-Type":"application/json",
+
+                    Authorization:`Bearer ${token}`
+
+                },
+
+                body:JSON.stringify({
+
+                    content
+
+                })
+
+            }
+        );
+
+        const data=await response.json();
+
+        alert(data.message);
+
+        textarea.value="";
+
+        loadPosts();
+
+    }catch(error){
+
+        console.log(error);
+
+    }finally{
+
+        button.disabled=false;
+
+        button.textContent="Post Update";
+
+    }
 
 });
-function openDashboard(){
-    window.location.href = "/Home/dashboard.html";
-}
-function openChallenges(){
-    window.location.href = "/Dashboard/challenges.html";
-}
-function openCommunity(){
-    window.location.href = "/Dashboard/community.html";
-}
-function openLeadership(){
-    window.location.href = "/Dashboard/leadership.html";
-}
-function openProfile(){
-    window.location.href = "/Dashboard/profile.html";
-};</script>
+
+loadPosts();
+
+</script>
 
 </body>
 </html>

@@ -1,0 +1,159 @@
+:root{
+    --bg:#0f172a;
+    --header:#111827;
+    --card:#1e293b;
+    --text:#ffffff;
+    --secondary:#cbd5e1;
+    --primary:#38bdf8;
+    --primary-hover:#0ea5e9;
+    --border:transparent;
+    --shadow:none;
+}
+
+body.light-theme{
+    --bg:#f8fafc;
+    --header:#ffffff;
+    --card:#ffffff;
+    --text:#111827;
+    --secondary:#475569;
+    --primary:#2563eb;
+    --primary-hover:#1d4ed8;
+    --border:#dbe4ee;
+    --shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+header{
+    background:var(--header);
+    transition:.3s;
+}
+
+footer{
+    background:var(--header);
+    color:var(--secondary);
+    transition:.3s;
+}
+
+.logo{
+    color:var(--primary);
+}
+
+nav a{
+    color:var(--text);
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--primary);
+}
+
+.hero p,
+.card p,
+article p,
+aside p,
+aside li,
+footer,
+small{
+    color:var(--secondary);
+}
+
+article,
+.card,
+.sidebar-card,
+aside,
+.welcome{
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    transition:.3s;
+}
+
+article:hover,
+.card:hover,
+.sidebar-card:hover,
+aside:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+
+.btn,
+button,
+.cta a{
+    background:var(--primary);
+    color:white;
+    border:none;
+    transition:.3s;
+}
+
+.btn:hover,
+button:hover,
+.cta a:hover{
+    background:var(--primary-hover);
+    transform:scale(1.05);
+}
+
+button a{
+    color:white;
+    text-decoration:none;
+}
+
+.progress{
+    background:#334155;
+}
+
+.fill{
+    background:var(--primary);
+}
+
+body.light-theme .progress{
+    background:#d6d6d6;
+}
+
+table{
+    color:var(--text);
+}
+
+th{
+    background:var(--primary);
+    color:white;
+}
+
+body.light-theme tr:nth-child(even){
+    background:#eef2f7;
+}
+
+input,
+select,
+textarea{
+    background:var(--card);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:var(--secondary);
+}
+
+#themeToggle{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:none;
+    background:var(--primary);
+    color:white;
+    cursor:pointer;
+    font-size:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#themeToggle:hover{
+    background:var(--primary-hover);
+}

@@ -121,6 +121,34 @@ main{
     font-size:14px;
 }
 
+.actions{
+
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+
+}
+
+.details-btn,
+.join-btn{
+
+    flex:1;
+    text-align:center;
+    padding:10px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+
+}
+
+.details-btn{
+
+    background:#475569;
+    color:white;
+
+}
+
+
 .join-btn{
     display:inline-block;
     margin-top:10px;
@@ -130,6 +158,10 @@ main{
     text-decoration:none;
     border-radius:8px;
     font-weight:bold;
+    border:none;
+    cursor:pointer;
+    background:#38bdf8;
+    color:black;
 }
 
 aside{
@@ -156,6 +188,33 @@ aside{
 .sidebar-card li{
     margin-bottom:10px;
     color:#cbd5e1;
+}
+
+.actions{
+
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+
+}
+
+.details-btn{
+
+    flex:1;
+    text-align:center;
+    padding:10px;
+    background:#475569;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+
+}
+
+.join-btn{
+
+    flex:1;
+
 }
 
 footer{
@@ -187,17 +246,14 @@ footer{
 <body>
 
 <header>
-
 <nav>
-
     <div class="logo">FitChallenge</div>
-
     <ul>
-        <li><a href="/Home/dashboard.html" onclick="openDashboard()">Dashboard</a></li>
-        <li><a href="/Dashboard/challenges.html" onclick="openChallenges()">Challenges</a></li>
-        <li><a href="/Dashboard/leaderboard.html" onclick="openLeadership()">Leaderboard</a></li>
-        <li><a href="/Dashboard/community.html" onclick="openCommunity()">Community</a></li>
-        <li><a href="/Dashboard/profile.html" onclick="openProfile()">Profile</a></li>
+        <li><a href="../Home/dashboard.html">Dashboard</a></li>
+        <li><a href="challenges.html" >Challenges</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="profile.html">Profile</a></li>
     </ul>
 
 </nav>
@@ -215,112 +271,18 @@ footer{
         <input type="text" placeholder="Search challenges...">
 
         <div class="categories">
-            <button>Strength</button>
-            <button>Weight Loss</button>
-            <button>Running</button>
-            <button>Cycling</button>
-            <button>Cardio</button>
+<button onclick="filterCategory('All')">All</button>
+<button onclick="filterCategory('Strength')">Strength</button>
+<button onclick="filterCategory('Weight Loss')">Weight Loss</button>
+<button onclick="filterCategory('Running')">Running</button>
+<button onclick="filterCategory('Cycling')">Cycling</button>
+<button onclick="filterCategory('Cardio')">Cardio</button>
         </div>
 
     </section>
 
-    <section class="challenge-grid">
+    <section class="challenge-grid" id="challengeGrid">
 
-        <article class="card">
-
-            <h3>💪 Push-Up Challenge</h3>
-
-            <span class="level">Beginner</span>
-
-            <p>Complete 1000 push-ups in 30 days.</p>
-            <p>👥 Participants: 2,450</p>
-            <p>🏆 Reward: 500 Points</p>
-
-            <a href="challenge-details.html" class="join-btn">
-                View Details
-            </a>
-
-        </article>
-
-        <article class="card">
-
-            <h3>🏃 10K Steps Challenge</h3>
-
-            <span class="level">Intermediate</span>
-
-            <p>Walk 10,000 steps daily for 21 days.</p>
-            <p>👥 Participants: 3,200</p>
-            <p>🏆 Reward: 750 Points</p>
-
-            <a href="challenge-details.html" class="join-btn">
-                View Details
-            </a>
-
-        </article>
-
-        <article class="card">
-
-            <h3>🔥 Weight Loss Challenge</h3>
-
-            <span class="level">Intermediate</span>
-
-            <p>Burn calories and achieve your target weight.</p>
-            <p>👥 Participants: 1,850</p>
-            <p>🏆 Reward: 1000 Points</p>
-
-            <a href="challenge-details.html" class="join-btn">
-                View Details
-            </a>
-
-        </article>
-
-        <article class="card">
-
-            <h3>🚴 Cycling Marathon</h3>
-
-            <span class="level">Advanced</span>
-
-            <p>Complete 200 km cycling in one month.</p>
-            <p>👥 Participants: 920</p>
-            <p>🏆 Reward: 1500 Points</p>
-
-            <a href="challenge-details.html" class="join-btn">
-                View Details
-            </a>
-
-        </article>
-
-        <article class="card">
-
-            <h3>🏋 Strength Builder</h3>
-
-            <span class="level">Advanced</span>
-
-            <p>Increase strength through progressive overload.</p>
-            <p>👥 Participants: 780</p>
-            <p>🏆 Reward: 2000 Points</p>
-
-            <a href="challenge-details.html" class="join-btn">
-                View Details
-            </a>
-
-        </article>
-
-        <article class="card">
-
-            <h3>🏊 Swim Challenge</h3>
-
-            <span class="level">Expert</span>
-
-            <p>Complete 50 km swimming distance.</p>
-            <p>👥 Participants: 420</p>
-            <p>🏆 Reward: 2500 Points</p>
-
-            <a href="challenge-details.html" class="join-btn">
-                View Details
-            </a>
-
-        </article>
 
     </section>
 
@@ -382,50 +344,195 @@ footer{
     © 2026 Fitness Challenge Community | Challenges
 </footer>
 <script>
-const search =
-document.querySelector("input");
 
-const cards =
-document.querySelectorAll(".card");
+const token = localStorage.getItem("token");
+
+if(!token){
+
+    window.location.href="../Home/login.html";
+
+}
+
+function filterCategory(category){
+
+    document.querySelectorAll(".card").forEach(card=>{
+
+        const cardCategory = card.dataset.category;
+
+        if(category==="All" || cardCategory===category){
+
+            card.style.display="block";
+
+        }else{
+
+            card.style.display="none";
+
+        }
+
+    });
+
+}
+
+async function loadChallenges(){
+
+    try{
+
+        const response = await fetch("http://localhost:5000/api/challenges",{
+
+            headers:{
+                Authorization:`Bearer ${token}`
+            }
+
+        });
+
+        const data = await response.json();
+
+        if(!data.success){
+
+            alert(data.message);
+            return;
+
+        }
+
+        const challengeGrid=document.getElementById("challengeGrid");
+
+        challengeGrid.innerHTML="";
+
+        data.challenges.forEach(challenge=>{
+
+            challengeGrid.innerHTML += `
+<article class="card" data-category="${challenge.category}">
+
+    <h3>${challenge.name}</h3>
+
+    <span class="level">${challenge.duration}</span>
+
+    <p>${challenge.description}</p>
+
+    <p>🏆 Reward : ${challenge.reward}</p>
+
+    <div class="actions">
+
+        <a
+            href="${getDetailsPage(challenge.name)}"
+            class="details-btn">
+
+            More Details
+
+        </a>
+
+        <button
+            class="join-btn"
+            onclick="joinChallenge('${challenge._id}')">
+
+            Join Challenge
+
+        </button>
+
+    </div>
+
+</article>
+`;
+
+        });
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+function getDetailsPage(name){
+
+    switch(name){
+
+        case "Push-Up Challenge":
+            return "pushup-details.html";
+
+        case "10K Steps Challenge":
+            return "steps-details.html";
+
+        case "Weight Loss Challenge":
+            return "weightloss-details.html";
+
+        case "Cycling Marathon":
+            return "cycling-details.html";
+
+        case "Strength Builder":
+            return "strength-details.html";
+
+        case "Swim Challenge":
+            return "swimming-details.html";
+
+        default:
+            return "#";
+
+    }
+
+}
+
+async function joinChallenge(challengeId){
+
+    try{
+
+        const response=await fetch("http://localhost:5000/api/challenges/join",{
+
+            method:"POST",
+
+            headers:{
+
+                "Content-Type":"application/json",
+                Authorization:`Bearer ${token}`
+
+            },
+
+            body:JSON.stringify({
+
+                challengeId
+
+            })
+
+        });
+
+        const data=await response.json();
+
+        alert(data.message);
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+const search=document.querySelector("input");
 
 search.addEventListener("keyup",()=>{
 
-    const value =
-    search.value.toLowerCase();
+    const value=search.value.toLowerCase();
 
-    cards.forEach(card=>{
+    document.querySelectorAll(".card").forEach(card=>{
 
-        const title =
+        card.style.display=
+
         card.querySelector("h3")
         .textContent
-        .toLowerCase();
+        .toLowerCase()
+        .includes(value)
 
-        card.style.display =
-        title.includes(value)
         ? "block"
+
         : "none";
 
     });
 
 });
 
-function openDashboard(){
-    window.location.href = "/Home/dashboard.html";
-}
-function openChallenges(){
-    window.location.href = "/Dashboard/challenges.html";
-}
-function openCommunity(){
-    window.location.href = "/Dashboard/community.html";
-}
-function openLeadership(){
-    window.location.href = "/Dashboard/leadership.html";
-}
-function openProfile(){
-    window.location.href = "/Dashboard/profile.html";
-}
+loadChallenges();
 
 </script>
-
 </body>
 </html>

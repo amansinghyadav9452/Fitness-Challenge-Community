@@ -154,7 +154,6 @@ footer{
         grid-column:auto;
     }
 }
-
 </style>
 </head>
 <body>
@@ -164,36 +163,32 @@ footer{
 </header>
 
 <main>
-
 <section>
-
     <article>
 
         <h1>Create Account</h1>
         <p>Join the Fitness Challenge Community and start your transformation journey.</p>
 
-        <form>
-
+        <form id="registerForm">
             <div class="form-grid">
-
                 <div class="input-group">
                     <label>Full Name</label>
-                    <input type="text" placeholder="Enter your name">
+                    <input type="text" id="name" placeholder="Enter your name">
                 </div>
 
                 <div class="input-group">
                     <label>Email Address</label>
-                    <input type="email" placeholder="Enter your email">
+                    <input type="email" id="email" placeholder="Enter your email">
                 </div>
 
                 <div class="input-group">
                     <label>Age</label>
-                    <input type="number" placeholder="Enter age">
+                    <input type="number" id="age" placeholder="Enter age">
                 </div>
 
-                <div class="input-group">
+                <div class="input-group" >
                     <label>Gender</label>
-                    <select>
+                    <select id="gender">
                         <option>Select Gender</option>
                         <option>Male</option>
                         <option>Female</option>
@@ -203,17 +198,17 @@ footer{
 
                 <div class="input-group">
                     <label>Height (cm)</label>
-                    <input type="number" placeholder="Height">
+                    <input type="number" id="height" placeholder="Height">
                 </div>
 
                 <div class="input-group">
                     <label>Weight (kg)</label>
-                    <input type="number" placeholder="Weight">
+                    <input type="number" id="weight" placeholder="Weight">
                 </div>
 
                 <div class="input-group full-width">
                     <label>Fitness Goal</label>
-                    <select>
+                    <select id="goal">
                         <option>Select Goal</option>
                         <option>Weight Loss</option>
                         <option>Muscle Gain</option>
@@ -224,12 +219,14 @@ footer{
 
                 <div class="input-group">
                     <label>Password</label>
-                    <input type="password" placeholder="Create password">
+                    <input type="password" id="password" 
+                    placeholder="Create password" minlength="6" required>
                 </div>
 
                 <div class="input-group">
                     <label>Confirm Password</label>
-                    <input type="password" placeholder="Confirm password">
+                    <input type="password" id="password-confirmation" 
+                    placeholder="Confirm password" minlength="6" required>
                 </div>
 
             </div>
@@ -268,43 +265,112 @@ footer{
             <h3>👥 Community Support</h3>
             <p>Share achievements and interact with members.</p>
         </article>
-
     </aside>
-
 </section>
-
 </main>
 
 <footer>
     © 2026 Fitness Challenge Community
 </footer>
 <script>
-    const form = document.querySelector("form");
+const form = document.getElementById("registerForm");
 
-form.addEventListener("submit",(e)=>{
+form.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
-    const name = document.querySelector('input[type="text"]').value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const age = document.getElementById("age").value;
+    const gender = document.getElementById("gender").value;
+    const height = document.getElementById("height").value;
+    const weight = document.getElementById("weight").value;
+    const goal = document.getElementById("goal").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("password-confirmation").value;
 
-    const email = document.querySelector('input[type="email"]').value;
-
-    const password = document.querySelectorAll('input[type="password"]')[0].value;
-
-    const confirmPassword = document.querySelectorAll('input[type="password"]')[1].value;
-
-    if(password !== confirmPassword){
-        alert("Passwords do not match");
+    if (
+        !name ||
+        !email ||
+        !age ||
+        !height ||
+        !weight ||
+        !password ||
+        !confirmPassword
+    ) {
+        alert("Please fill all fields.");
         return;
     }
 
-    localStorage.setItem("username",name);
-    localStorage.setItem("email",email);
-    localStorage.setItem("password",password);
+    if (gender === "Select Gender") {
+        alert("Please select your gender.");
+        return;
+    }
 
-    alert("Account Created Successfully");
+    if (goal === "Select Goal") {
+        alert("Please select your fitness goal.");
+        return;
+    }
 
-    window.location.href="login.html";
+    if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+    }
+
+    try {
+
+    const submitBtn = form.querySelector("button");
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Creating Account...";
+
+    const response = await fetch("http://localhost:5000/api/auth/register", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            name,
+            email,
+            password,
+            age: Number(age),
+            gender,
+            height: Number(height),
+            weight: Number(weight),
+            goal
+        })
+
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+
+        alert(data.message);
+
+        window.location.href = "login.html";
+
+    } else {
+
+        alert(data.message);
+
+    }
+
+} catch (error) {
+
+    console.error(error);
+
+    alert("Unable to connect to server.");
+
+} finally {
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Create Account";
+
+}
 
 });
 </script>

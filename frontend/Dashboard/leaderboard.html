@@ -209,25 +209,20 @@ footer{
 </head>
 <body>
 <header><nav>
-
     <div class="logo">FitChallenge</div>
-
     <ul>
-        <li><a href="/Home/dashboard.html" onclick="openDashboard()">Dashboard</a></li>
-        <li><a href="/Dashboard/challenges.html" onclick="openChallenges()">Challenges</a></li>
-        <li><a href="/Dashboard/leaderboard.html" onclick="openLeadership()">Leaderboard</a></li>
-        <li><a href="/Dashboard/community.html" onclick="openCommunity()">Community</a></li>
-        <li><a href="/Dashboard/profile.html" onclick="openProfile()">Profile</a></li>
+        <li><a href="../Home/dashboard.html">Dashboard</a></li>
+        <li><a href="challenges.html" >Challenges</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="profile.html">Profile</a></li>
     </ul>
 
 </nav>
-
 </header>
 
 <main>
-
 <section>
-
     <section class="hero">
         <h1>🏆 Community Leaderboard</h1>
         <p>
@@ -236,35 +231,11 @@ footer{
         </p>
     </section>
 
-    <section class="podium">
-
-        <article>
-            <h2>🥇 Rank #1</h2>
-            <p>Aman Singh Yadav</p>
-            <p>12,450 Points</p>
-        </article>
-
-        <article>
-            <h2>🥈 Rank #2</h2>
-            <p>Prakhar Singh</p>
-            <p>11,980 Points</p>
-        </article>
-
-        <article>
-            <h2>🥉 Rank #3</h2>
-            <p>Aryan Patel</p>
-            <p>11,250 Points</p>
-        </article>
+    <section class="podium" id="podium">
 
     </section>
 
-    <section class="user-rank">
-
-        <h3>Your Ranking</h3>
-
-        <p>Current Rank: #12</p>
-        <p>Total Points: 7,850</p>
-        <p>Weekly Growth: ↑ 3 Positions</p>
+    <section class="user-rank" id="userRank">
 
     </section>
 
@@ -279,56 +250,15 @@ footer{
         </div>
 
         <table>
-
+            <thead>
             <tr>
                 <th>Rank</th>
                 <th>Name</th>
                 <th>Points</th>
                 <th>Movement</th>
             </tr>
-
-            <tr>
-                <td>1</td>
-                <td>Aman Singh Yadav</td>
-                <td>12450</td>
-                <td>↑ 2</td>
-            </tr>
-
-            <tr>
-                <td>2</td>
-                <td>Prakhar Singh</td>
-                <td>11980</td>
-                <td>↑ 1</td>
-            </tr>
-
-            <tr>
-                <td>3</td>
-                <td>Aryan Patel</td>
-                <td>11250</td>
-                <td>↓ 1</td>
-            </tr>
-
-            <tr>
-                <td>4</td>
-                <td>Neha</td>
-                <td>10980</td>
-                <td>↑ 3</td>
-            </tr>
-
-            <tr>
-                <td>5</td>
-                <td>Karan</td>
-                <td>10420</td>
-                <td>↓ 2</td>
-            </tr>
-
-            <tr>
-                <td>12</td>
-                <td>You</td>
-                <td>7850</td>
-                <td>↑ 3</td>
-            </tr>
-
+        </thead>
+            <tbody id="leaderboardBody"></tbody>
         </table>
 
     </section>
@@ -378,33 +308,127 @@ footer{
             Success is the sum of small efforts repeated
             day after day.
         </p>
-
+        
     </section>
-
 </aside>
-
 </main>
 
 <footer>
     © 2026 Fitness Challenge Community | Leaderboard
 </footer>
 <script>
-    function openDashboard(){
-    window.location.href = "/Home/dashboard.html";
-}
-function openChallenges(){
-    window.location.href = "/Dashboard/challenges.html";
-}
-function openCommunity(){
-    window.location.href = "/Dashboard/community.html";
-}
-function openLeadership(){
-    window.location.href = "/Dashboard/leadership.html";
-}
-function openProfile(){
-    window.location.href = "/Dashboard/profile.html";
-}
-</script>
 
+const token = localStorage.getItem("token");
+
+if(!token){
+
+    window.location.href="../Home/login.html";
+
+}
+
+async function loadLeaderboard(){
+
+    try{
+
+        const response = await fetch(
+            "http://localhost:5000/api/leaderboard",
+            {
+                headers:{
+                    Authorization:`Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if(!data.success){
+
+            alert(data.message);
+            return;
+
+        }
+
+        const users = data.users;
+
+        const podium = document.getElementById("podium");
+
+        podium.innerHTML="";
+
+        users.slice(0,3).forEach((user,index)=>{
+
+            const medal=[
+                "🥇",
+                "🥈",
+                "🥉"
+            ];
+
+            podium.innerHTML+=`
+
+            <article>
+
+                <h2>${medal[index]} Rank #${index+1}</h2>
+
+                <p>${user.name}</p>
+
+                <p>${user.points} Points</p>
+
+            </article>
+
+            `;
+
+        });
+
+        const tbody =
+        document.getElementById("leaderboardBody");
+
+        tbody.innerHTML="";
+
+        users.forEach((user,index)=>{
+
+            tbody.innerHTML+=`
+
+            <tr>
+
+                <td>${index+1}</td>
+
+                <td>${user.name}</td>
+
+                <td>${user.points}</td>
+
+                <td>-</td>
+
+            </tr>
+
+            `;
+
+        });
+
+        const currentUser =
+        JSON.parse(localStorage.getItem("user"));
+
+        const rank =
+        users.findIndex(user=>user._id===currentUser._id);
+
+        document.getElementById("userRank").innerHTML=`
+
+            <h3>Your Ranking</h3>
+
+            <p>Current Rank : #${rank+1}</p>
+
+            <p>Total Points : ${currentUser.points}</p>
+
+        `;
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+loadLeaderboard();
+
+</script>
 </body>
 </html>

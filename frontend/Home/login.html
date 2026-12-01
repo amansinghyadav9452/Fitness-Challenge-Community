@@ -147,15 +147,12 @@ footer{
 </style>
 </head>
 <body>
-
 <header>
     <div class="logo">FitChallenge</div>
 </header>
 
 <main>
-
 <section>
-
     <article>
 
         <h1>Welcome Back</h1>
@@ -165,16 +162,16 @@ footer{
 
             <div class="input-group">
                 <label>Email Address</label>
-                <input type="email" placeholder="Enter your email">
+                <input type="email" 
+               id="email" placeholder="Enter your email">
             </div>
 
             <div class="input-group">
                 <label>Password</label>
-                <input type="password" placeholder="Enter your password">
+                <input type="password" id="password" placeholder="Enter your password">
             </div>
 
-            <button type="submit">Login</button>
-
+            <button type="submit" id="loginBtn">Login</button>
         </form>
 
         <div class="extra-links">
@@ -182,7 +179,6 @@ footer{
             <br>
             <p>Don't have an account? <a href="register.html">Register</a></p>
         </div>
-
     </article>
 
     <aside>
@@ -196,11 +192,8 @@ footer{
             <li>👥 Connect with fitness enthusiasts</li>
             <li>🥇 Climb the leaderboard rankings</li>
         </ul>
-
     </aside>
-
 </section>
-
 </main>
 
 <footer>
@@ -208,29 +201,57 @@ footer{
 </footer>
 
 <script>
-const form = document.querySelector("form");
-
-form.addEventListener("submit",(e)=>{
+document.getElementById("loginBtn").addEventListener("click", async (e) => {
 
     e.preventDefault();
-    const email = document.querySelector('input[type="email"]').value;
 
-    const password = document.querySelector('input[type="password"]').value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
 
-    const savedEmail = localStorage.getItem("email");
+    try {
 
-    const savedPassword = localStorage.getItem("password");
+        const response = await fetch("http://localhost:5000/api/auth/login", {
 
-    if(
-        email===savedEmail &&
-        password===savedPassword
-    ){
- alert("Login Successful");
-        window.location.href="dashboard.html";
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                email,
+                password
+            })
+
+        });
+
+        const data = await response.json();
+
+if (data.success) {
+
+    localStorage.setItem("token", data.token);
+
+    localStorage.setItem(
+        "user",
+        JSON.stringify(data.user)
+    );
+
+    alert("Login Successful");
+
+    window.location.href = "../Home/dashboard.html";
+
+} else {
+
+    alert(data.message);
+
+}
+
+    } catch (error) {
+
+        alert("Server Error");
+
     }
-    else{
-        alert("Invalid Credentials");
-    }
+
 });
 </script>
 </body>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile | Fitness Challenge Community</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:#111827;
+    padding:20px 8%;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+main{
+    width:90%;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:3fr 1fr;
+    gap:25px;
+}
+
+.profile-header{
+    background:linear-gradient(135deg,#1e293b,#334155);
+    padding:30px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#38bdf8;
+    color:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.profile-info h1{
+    margin-bottom:8px;
+}
+
+.profile-info p{
+    color:#cbd5e1;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    margin-top:25px;
+}
+
+.card h2{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.stats article{
+    background:#334155;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.stats h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.goal-list li{
+    margin-bottom:10px;
+    color:#cbd5e1;
+}
+
+.challenge-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.challenge{
+    background:#334155;
+    padding:15px;
+    border-radius:10px;
+}
+
+.badges{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.badge{
+    background:#334155;
+    padding:12px 18px;
+    border-radius:25px;
+}
+
+aside{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.sidebar-card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+.sidebar-card h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.edit-btn{
+    display:inline-block;
+    padding:12px 20px;
+    background:#38bdf8;
+    color:black;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+footer{
+    background:#111827;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+    color:#94a3b8;
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:1000;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-content{
+    width:100%;
+    max-width:500px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+}
+
+.modal-content h2{
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.modal-content .input-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+}
+
+.modal-content input,
+.modal-content select{
+    margin-top:8px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#334155;
+    color:white;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:20px;
+}
+
+.cancel-btn,
+.save-btn{
+    width:auto;
+    margin:0;
+    padding:12px 20px;
+}
+
+.cancel-btn{
+    background:#475569;
+    color:white;
+}
+
+.save-btn{
+    background:#38bdf8;
+    color:black;
+}
+@media(max-width:900px){
+
+    main{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .profile-header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<nav>
+
+    <div class="logo">FitChallenge</div>
+
+    <ul>
+        <li><a href="../Home/dashboard.html">Dashboard</a></li>
+        <li><a href="challenges.html" >Challenges</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+
+</nav>
+
+</header>
+
+<main>
+
+<section>
+
+    <section class="profile-header">
+
+        <div class="avatar">A</div>
+
+        <div class="profile-info">
+            <h1 id="profileName">Loading...</h1>
+            <p id="profileEmail">Loading...</p>
+            <p>Member Since: January 2026</p>
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Personal Statistics</h2>
+
+        <div class="stats">
+
+            <article>
+                <h3>78</h3>
+                <p>Workouts</p>
+            </article>
+
+            <article>
+                <h3>15</h3>
+                <p>Day Streak</p>
+            </article>
+
+            <article>
+                <h3>8450</h3>
+                <p>Points</p>
+            </article>
+
+            <article>
+                <h3>12</h3>
+                <p>Leaderboard Rank</p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Fitness Goals</h2>
+
+        <ul class="goal-list">
+            <li>✅ Gain lean muscle mass</li>
+            <li>✅ Complete push-up challenge</li>
+            <li>⏳ Reach top 10 leaderboard</li>
+            <li>⏳ Improve strength & endurance</li>
+        </ul>
+
+    </section>
+
+    <section class="card">
+        <h2>Joined Challenges</h2>
+        <div class="challenge-list">
+            <article class="challenge">
+                <h3>💪 Push-Up Challenge</h3>
+                <p>Progress: 75%</p>
+            </article>
+
+            <article class="challenge">
+                <h3>🏃 10K Steps Challenge</h3>
+                <p>Progress: 60%</p>
+            </article>
+
+            <article class="challenge">
+                <h3>🔥 Weight Loss Challenge</h3>
+                <p>Progress: 45%</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="card">
+
+        <h2>Achievements & Badges</h2>
+
+        <div class="badges">
+
+            <article class="badge">🏆 Top Performer</article>
+
+            <article class="badge">🔥 15-Day Streak</article>
+
+            <article class="badge">💪 50+ Workouts</article>
+
+            <article class="badge">🎯 Goal Achiever</article>
+        </div>
+    </section>
+</section>
+
+<aside>
+<section class="sidebar-card">
+
+<h3>Profile Details</h3>
+
+<p><strong>Age:</strong> <span id="age">-</span></p>
+
+<p><strong>Height:</strong> <span id="height">-</span> cm</p>
+
+<p><strong>Weight:</strong> <span id="weight">-</span> kg</p>
+
+<p><strong>Goal:</strong> <span id="goal">-</span></p>
+
+</section>
+
+    <section class="sidebar-card">
+        <h3>Account Settings</h3>
+        <a href="#" class="edit-btn">Edit Profile</a>
+    </section>
+
+    <section class="sidebar-card">
+
+        <h3>Community Activity</h3>
+
+        <p>Posts Shared: 24</p>
+        <p>Comments: 87</p>
+        <p>Likes Received: 540</p>
+    </section>
+
+    <section class="sidebar-card">
+
+        <h3>Motivation</h3>
+
+        <p>
+            Success doesn't come from what you do occasionally.
+            It comes from what you do consistently.
+        </p>
+
+    </section>
+</aside>
+
+<div class="modal" id="editModal">
+
+    <div class="modal-content">
+
+        <h2>Edit Profile</h2>
+
+        <div class="input-group">
+            <label>Name</label>
+            <input type="text" id="editName">
+        </div>
+
+        <div class="input-group">
+            <label>Age</label>
+            <input type="number" id="editAge">
+        </div>
+
+        <div class="input-group">
+            <label>Height (cm)</label>
+            <input type="number" id="editHeight">
+        </div>
+
+        <div class="input-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="editWeight">
+        </div>
+
+        <div class="input-group">
+            <label>Fitness Goal</label>
+
+            <select id="editGoal">
+
+                <option>Weight Loss</option>
+                <option>Muscle Gain</option>
+                <option>Maintain Fitness</option>
+                <option>Improve Stamina</option>
+
+            </select>
+
+        </div>
+
+        <div class="modal-buttons">
+
+            <button id="cancelBtn" class="cancel-btn">
+                Cancel
+            </button>
+
+            <button id="saveBtn" class="save-btn">
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+<footer>
+    © 2026 Fitness Challenge Community | Profile
+</footer>
+<script>
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.href = "../Home/login.html";
+}
+
+async function loadProfile() {
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/auth/profile", {
+
+            method: "GET",
+
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+
+            alert(data.message);
+            return;
+
+        }
+
+        const user = data.user;
+
+        document.getElementById("profileName").textContent = user.name;
+
+        document.getElementById("profileEmail").textContent = user.email;
+
+        document.getElementById("avatar").textContent =
+        user.name.charAt(0).toUpperCase();
+
+        document.getElementById("age").textContent = user.age;
+
+        document.getElementById("height").textContent = user.height;
+
+        document.getElementById("weight").textContent = user.weight;
+
+        document.getElementById("goal").textContent = user.goal;
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+
+loadProfile();
+
+const modal = document.getElementById("editModal");
+
+document.querySelector(".edit-btn").addEventListener("click", (e) => {
+
+    e.preventDefault();
+
+    document.getElementById("editName").value =
+    document.getElementById("profileName").textContent;
+
+    document.getElementById("editAge").value =
+    document.getElementById("age").textContent;
+
+    document.getElementById("editHeight").value =
+    document.getElementById("height").textContent;
+
+    document.getElementById("editWeight").value =
+    document.getElementById("weight").textContent;
+
+    document.getElementById("editGoal").value =
+    document.getElementById("goal").textContent;
+
+    modal.classList.add("active");
+
+});
+
+document.getElementById("saveBtn").addEventListener("click", async () => {
+
+    const token = localStorage.getItem("token");
+
+    const name = document.getElementById("editName").value.trim();
+    const age = Number(document.getElementById("editAge").value);
+    const height = Number(document.getElementById("editHeight").value);
+    const weight = Number(document.getElementById("editWeight").value);
+    const goal = document.getElementById("editGoal").value;
+
+    const saveBtn = document.getElementById("saveBtn");
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/auth/profile", {
+
+            method: "PUT",
+
+            headers: {
+
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+
+            },
+
+            body: JSON.stringify({
+
+                name,
+                age,
+                height,
+                weight,
+                goal
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            modal.classList.remove("active");
+
+            loadProfile();
+
+            alert("Profile Updated Successfully");
+
+        } else {
+
+            alert(data.message);
+
+        }
+
+    } catch (error) {
+
+        console.log(error);
+
+        alert("Unable to update profile.");
+
+    } finally {
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Changes";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength Builder | Fitness Challenge Community</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#111827;
+padding:20px 8%;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+main{
+width:90%;
+margin:30px auto;
+display:grid;
+grid-template-columns:3fr 1fr;
+gap:25px;
+}
+
+.hero{
+background:linear-gradient(135deg,#1e293b,#334155);
+padding:40px;
+border-radius:15px;
+}
+
+.hero h1{
+font-size:2.5rem;
+margin-bottom:15px;
+}
+
+.hero p{
+color:#cbd5e1;
+line-height:1.8;
+}
+
+.overview{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+margin-top:25px;
+}
+
+.overview article{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+text-align:center;
+}
+
+.overview h3{
+color:#38bdf8;
+margin-bottom:8px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+}
+
+.card h2{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+.card p,
+.card li{
+color:#cbd5e1;
+line-height:1.8;
+}
+
+.card ul{
+padding-left:20px;
+}
+
+.progress-bar{
+width:100%;
+height:15px;
+background:#334155;
+border-radius:20px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.progress-fill{
+width:0%;
+height:100%;
+background:#38bdf8;
+}
+
+.join-btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 30px;
+background:#38bdf8;
+color:black;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+aside{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.sidebar-card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+}
+
+.sidebar-card h3{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+.sidebar-card p,
+.sidebar-card li{
+color:#cbd5e1;
+line-height:1.8;
+}
+
+.sidebar-card ul{
+padding-left:20px;
+}
+
+footer{
+background:#111827;
+padding:20px;
+text-align:center;
+margin-top:30px;
+color:#94a3b8;
+}
+
+@media(max-width:900px){
+
+main{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero h1{
+font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">FitChallenge</div>
+
+<ul>
+<li><a href="../Home/dashboard.html">Dashboard</a></li>
+<li><a href="challenges.html">Challenges</a></li>
+<li><a href="leaderboard.html">Leaderboard</a></li>
+<li><a href="community.html">Community</a></li>
+<li><a href="profile.html">Profile</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<main>
+
+<section>
+
+<section class="hero">
+
+<h1>🏋 Strength Builder</h1>
+
+<p>
+
+Build muscle strength through progressive resistance
+training. Increase your lifting capacity, improve endurance
+and achieve a stronger physique in 60 days.
+
+</p>
+
+</section>
+
+<section class="overview">
+
+<article>
+<h3>Difficulty</h3>
+<p>Advanced</p>
+</article>
+
+<article>
+<h3>Duration</h3>
+<p>60 Days</p>
+</article>
+
+<article>
+<h3>Participants</h3>
+<p>780+</p>
+</article>
+
+<article>
+<h3>Reward</h3>
+<p>2000 Points</p>
+</article>
+
+</section>
+
+<section class="card">
+
+<h2>Description</h2>
+
+<p>
+
+The Strength Builder Challenge focuses on increasing muscle
+strength using structured resistance training. Participants
+follow progressive overload techniques to improve overall
+performance and fitness.
+
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>Rules</h2>
+
+<ul>
+
+<li>Complete at least 5 workouts every week.</li>
+
+<li>Increase weights gradually.</li>
+
+<li>Maintain proper lifting technique.</li>
+
+<li>Take rest days for recovery.</li>
+
+<li>Record every workout session.</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Benefits</h2>
+
+<ul>
+
+<li>Increases muscle strength.</li>
+
+<li>Improves bone density.</li>
+
+<li>Boosts metabolism.</li>
+
+<li>Enhances athletic performance.</li>
+
+<li>Builds muscular endurance.</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Requirements</h2>
+
+<ul>
+
+<li>Gym Membership or Home Gym</li>
+
+<li>Dumbbells / Barbell</li>
+
+<li>Workout Gloves</li>
+
+<li>Protein-Rich Diet</li>
+
+<li>60 Minutes Daily Training</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Your Progress</h2>
+
+<p>Current Progress : 0 / 60 Workouts Completed</p>
+
+<div class="progress-bar">
+<div class="progress-fill"></div>
+</div>
+
+<a href="#" class="join-btn">Join Challenge</a>
+
+</section>
+
+</section>
+
+<aside>
+
+<section class="sidebar-card">
+
+<h3>Challenge Stats</h3>
+
+<p>Participants : 780+</p>
+
+<p>Completion Rate : 35%</p>
+
+<p>Average Weekly Workouts : 5</p>
+
+</section>
+
+<section class="sidebar-card">
+
+<h3>Strength Tips</h3>
+
+<ul>
+
+<li>Warm up before lifting weights.</li>
+
+<li>Focus on proper form.</li>
+
+<li>Increase weight gradually.</li>
+
+<li>Consume enough protein daily.</li>
+
+</ul>
+
+</section>
+
+<section class="sidebar-card">
+
+<h3>Time Remaining</h3>
+
+<p>60 Days</p>
+
+</section>
+
+<section class="sidebar-card">
+
+<h3>Motivation</h3>
+
+<p>
+Strength doesn't come from what you can already do.
+It comes from pushing beyond your limits every day.
+</p>
+
+</section>
+
+</aside>
+
+</main>
+
+<footer>
+
+© 2026 Fitness Challenge Community | Strength Builder
+
+</footer>
+
+<script>
+
+const challengeName = "1Strength builder";
+
+const progressBar = document.querySelector(".progress-fill");
+const progressText = document.getElementById("progressText");
+
+let joinedChallenges =
+JSON.parse(localStorage.getItem("joinedChallenges")) || [];
+
+let challenge =
+joinedChallenges.find(c => c.name === challengeName);
+
+if(challenge){
+
+progressBar.style.width = challenge.progress + "%";
+
+progressText.textContent =
+`Current Progress : ${challenge.progress}%`;
+
+}
+
+document.querySelector(".join-btn").addEventListener("click",(e)=>{
+
+e.preventDefault();
+
+joinedChallenges =
+JSON.parse(localStorage.getItem("joinedChallenges")) || [];
+
+if(joinedChallenges.some(c => c.name === challengeName)){
+
+alert("You have already joined this challenge.");
+
+return;
+
+}
+
+joinedChallenges.push({
+
+name:challengeName,
+
+progress:0,
+
+completed:false
+
+});
+
+localStorage.setItem(
+"joinedChallenges",
+JSON.stringify(joinedChallenges)
+);
+
+alert("Successfully Joined 10K Steps Challenge!");
+
+window.location.href="../Home/dashboard.html";
+
+});
+
+</script>
+
+</body>
+</html>

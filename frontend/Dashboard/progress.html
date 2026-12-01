@@ -216,11 +216,11 @@ nav ul{
 
 <div class="logo">FitChallenge</div>
     <ul>
-        <li><a href="/Home/dashboard.html" onclick="openDashboard()">Dashboard</a></li>
-        <li><a href="/Dashboard/challenges.html" onclick="openChallenges()">Challenges</a></li>
-        <li><a href="/Dashboard/leaderboard.html" onclick="openLeadership()">Leaderboard</a></li>
-        <li><a href="/Dashboard/community.html" onclick="openCommunity()">Community</a></li>
-        <li><a href="/Dashboard/profile.html" onclick="openProfile()">Profile</a></li>
+        <li><a href="../Home/dashboard.html">Dashboard</a></li>
+        <li><a href="challenges.html" >Challenges</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="profile.html">Profile</a></li>
     </ul>
     </ul>
 </nav>
@@ -237,12 +237,12 @@ nav ul{
 
     <section class="stats">
     <article>
-        <h2>15</h2>
+        <h2 id="progressStreak">0</h2>
         <p>Day Streak</p>
     </article>
 
     <article>
-        <h2>78</h2>
+        <h2 id="progressWorkouts">0</h2>
         <p>Workouts Completed</p>
     </article>
 
@@ -252,7 +252,7 @@ nav ul{
         </article>
 
         <article>
-            <h2>8,450</h2>
+            <h2 id="progressPoints">0</h2>
             <p>Total Points</p>
         </article>
 
@@ -262,11 +262,7 @@ nav ul{
 
         <h2>Current Challenge Progress</h2>
 
-        <p>Push-Up Challenge - 750 / 1000 Completed</p>
-
-        <div class="progress-bar">
-            <div class="progress-fill"></div>
-        </div>
+        <div id="challengeProgressContainer"></div>
 
     </section>
 
@@ -291,43 +287,15 @@ nav ul{
     <section class="card">
 
         <h2>Recent Activity</h2>
-
         <table>
-
             <tr>
                 <th>Date</th>
                 <th>Workout</th>
                 <th>Duration</th>
             </tr>
-
-            <tr>
-                <td>12 Jun</td>
-                <td>Chest & Triceps</td>
-                <td>60 min</td>
-            </tr>
-
-            <tr>
-                <td>13 Jun</td>
-                <td>Cardio</td>
-                <td>45 min</td>
-            </tr>
-
-            <tr>
-                <td>14 Jun</td>
-                <td>Leg Workout</td>
-                <td>70 min</td>
-            </tr>
-
-            <tr>
-                <td>15 Jun</td>
-                <td>Shoulders</td>
-                <td>55 min</td>
-            </tr>
-
+            <tbody id="activityTable"></tbody>
         </table>
-
     </section>
-
 </section>
 
 <aside>
@@ -384,37 +352,44 @@ nav ul{
     © 2026 Fitness Challenge Community | Progress Tracking
 </footer>
 <script>
-    const bar =
-document.querySelector(
-    ".progress-fill"
-);
+const workouts = JSON.parse(localStorage.getItem("workouts")) || [];
 
-bar.style.width="0%";
+const joinedChallenges = JSON.parse(localStorage.getItem("joinedChallenges")) || [];
 
-setTimeout(()=>{
+document.getElementById("progressWorkouts").textContent = workouts.length;
 
-    bar.style.transition=
-    "1.5s";
+document.getElementById("progressStreak").textContent = workouts.length;
 
-    bar.style.width="75%";
+document.getElementById("progressPoints").textContent =
+(workouts.length * 20) + (joinedChallenges.length * 100);
 
-},200);
+const activityTable =document.getElementById("activityTable");
 
-function openDashboard(){
-    window.location.href = "/Home/dashboard.html";
-}
-function openChallenges(){
-    window.location.href = "/Dashboard/challenges.html";
-}
-function openCommunity(){
-    window.location.href = "/Dashboard/community.html";
-}
-function openLeadership(){
-    window.location.href = "/Dashboard/leadership.html";
-}
-function openProfile(){
-    window.location.href = "/Dashboard/profile.html";
-}
+workouts.slice().reverse().forEach(workout=>{
+
+activityTable.innerHTML += `<tr><td>${workout.date}</td>
+
+<td>${workout.name}</td>
+<td>${workout.duration} min</td>
+</tr>`;
+});
+
+const container = document.getElementById("challengeProgressContainer");
+
+joinedChallenges.forEach(challenge=>{
+
+container.innerHTML += `<div style="margin-bottom:20px;">
+<p>${challenge.name}</p>
+
+<div class="progress-bar">
+<div class="progress-fill"
+style="width:${challenge.progress}%">
+</div>
+</div>
+
+<p>${challenge.progress}% Complete</p>
+</div>`;
+});
 </script>
 
 </body>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weight Loss Challenge | Fitness Challenge Community</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#111827;
+padding:20px 8%;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+main{
+width:90%;
+margin:30px auto;
+display:grid;
+grid-template-columns:3fr 1fr;
+gap:25px;
+}
+
+.hero{
+background:linear-gradient(135deg,#1e293b,#334155);
+padding:40px;
+border-radius:15px;
+}
+
+.hero h1{
+font-size:2.5rem;
+margin-bottom:15px;
+}
+
+.hero p{
+color:#cbd5e1;
+line-height:1.8;
+}
+
+.overview{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+margin-top:25px;
+}
+
+.overview article{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+text-align:center;
+}
+
+.overview h3{
+color:#38bdf8;
+margin-bottom:8px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+}
+
+.card h2{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+.card p,
+.card li{
+color:#cbd5e1;
+line-height:1.8;
+}
+
+.card ul{
+padding-left:20px;
+}
+
+.progress-bar{
+width:100%;
+height:15px;
+background:#334155;
+border-radius:20px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.progress-fill{
+width:0%;
+height:100%;
+background:#38bdf8;
+}
+
+.join-btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 30px;
+background:#38bdf8;
+color:black;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+aside{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.sidebar-card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+}
+
+.sidebar-card h3{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+.sidebar-card p,
+.sidebar-card li{
+color:#cbd5e1;
+line-height:1.8;
+}
+
+.sidebar-card ul{
+padding-left:20px;
+}
+
+footer{
+background:#111827;
+padding:20px;
+text-align:center;
+margin-top:30px;
+color:#94a3b8;
+}
+
+@media(max-width:900px){
+
+main{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero h1{
+font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">FitChallenge</div>
+
+<ul>
+<li><a href="../Home/dashboard.html">Dashboard</a></li>
+<li><a href="challenges.html">Challenges</a></li>
+<li><a href="leaderboard.html">Leaderboard</a></li>
+<li><a href="community.html">Community</a></li>
+<li><a href="profile.html">Profile</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<main>
+
+<section>
+
+<section class="hero">
+
+<h1>🔥 Weight Loss Challenge</h1>
+
+<p>
+
+Reduce body fat through regular exercise,
+healthy eating habits and consistent lifestyle changes.
+Transform yourself in just 45 days.
+
+</p>
+
+</section>
+
+<section class="overview">
+
+<article>
+<h3>Difficulty</h3>
+<p>Intermediate</p>
+</article>
+
+<article>
+<h3>Duration</h3>
+<p>45 Days</p>
+</article>
+
+<article>
+<h3>Participants</h3>
+<p>1850+</p>
+</article>
+
+<article>
+<h3>Reward</h3>
+<p>1000 Points</p>
+</article>
+
+</section>
+
+<section class="card">
+
+<h2>Description</h2>
+
+<p>
+
+The Weight Loss Challenge helps participants lose body fat
+through proper workouts, healthy nutrition and consistent
+daily activity while developing long-term healthy habits.
+
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>Rules</h2>
+
+<ul>
+
+<li>Complete at least 45 workout sessions.</li>
+
+<li>Follow a balanced diet plan.</li>
+
+<li>Drink at least 3 litres of water daily.</li>
+
+<li>Record weight every week.</li>
+
+<li>Avoid junk food as much as possible.</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Benefits</h2>
+
+<ul>
+
+<li>Healthy weight loss.</li>
+
+<li>Improved metabolism.</li>
+
+<li>Higher energy levels.</li>
+
+<li>Better cardiovascular health.</li>
+
+<li>Improved confidence and fitness.</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Requirements</h2>
+
+<ul>
+
+<li>Workout Shoes</li>
+
+<li>Exercise Mat</li>
+
+<li>Healthy Diet Plan</li>
+
+<li>Water Bottle</li>
+
+<li>45 Minutes Daily Workout</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Your Progress</h2>
+
+<p>Current Progress : 0 / 45 Workouts Completed</p>
+
+<div class="progress-bar">
+<div class="progress-fill"></div>
+</div>
+
+<a href="#" class="join-btn">Join Challenge</a>
+
+</section>
+
+</section>
+
+<aside>
+
+<section class="sidebar-card">
+
+<h3>Challenge Stats</h3>
+
+<p>Participants : 1850+</p>
+
+<p>Completion Rate : 42%</p>
+
+<p>Average Weight Loss : 4.8 kg</p>
+
+</section>
+
+<section class="sidebar-card">
+
+<h3>Diet Tips</h3>
+
+<ul>
+
+<li>Eat more protein.</li>
+
+<li>Reduce sugar intake.</li>
+
+<li>Drink enough water.</li>
+
+<li>Sleep at least 7-8 hours.</li>
+
+</ul>
+
+</section>
+
+<section class="sidebar-card">
+
+<h3>Time Remaining</h3>
+
+<p>45 Days</p>
+
+</section>
+
+<section class="sidebar-card">
+
+<h3>Motivation</h3>
+
+<p>
+Discipline is choosing between what you want now
+and what you want most. Stay consistent every day.
+</p>
+
+</section>
+
+</aside>
+
+</main>
+
+<footer>
+
+© 2026 Fitness Challenge Community | Weight Loss Challenge
+
+</footer>
+
+<script>
+
+const challengeName = "Weight loss challenge";
+
+const progressBar = document.querySelector(".progress-fill");
+const progressText = document.getElementById("progressText");
+
+let joinedChallenges =
+JSON.parse(localStorage.getItem("joinedChallenges")) || [];
+
+let challenge =
+joinedChallenges.find(c => c.name === challengeName);
+
+if(challenge){
+
+progressBar.style.width = challenge.progress + "%";
+
+progressText.textContent =
+`Current Progress : ${challenge.progress}%`;
+
+}
+
+document.querySelector(".join-btn").addEventListener("click",(e)=>{
+
+e.preventDefault();
+
+joinedChallenges =
+JSON.parse(localStorage.getItem("joinedChallenges")) || [];
+
+if(joinedChallenges.some(c => c.name === challengeName)){
+
+alert("You have already joined this challenge.");
+
+return;
+
+}
+
+joinedChallenges.push({
+
+name:challengeName,
+
+progress:0,
+
+completed:false
+
+});
+
+localStorage.setItem(
+"joinedChallenges",
+JSON.stringify(joinedChallenges)
+);
+
+alert(`Successfully joined ${challengeName} challenge!`);
+
+window.location.href="../Home/dashboard.html";
+
+});
+
+</script>
+</body>
+</html>
